@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Naouel & Abdeladim</title>
+<meta name="description" content="Jeudi 24 décembre 2026 à 14h00 · Salle des fêtes Hôtel El Wassim, Azzaba">
+<meta name="theme-color" content="#d6b4a8">
+<!-- aperçu WhatsApp / réseaux : mettre ici le lien complet une fois le site en ligne, ex. https://pseudo.github.io/invitation/apercu.jpg -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Naouel &amp; Abdeladim">
+<meta property="og:description" content="Jeudi 24 décembre 2026 à 14h00 · Salle des fêtes Hôtel El Wassim, Azzaba">
+<meta property="og:image" content="apercu.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap">
+<style>
+/* Layout: phone-width invitation. Lace doors open onto a fixed blush page with an embossed arch; content snaps one page at a time inside the arch. One deliberate light look, no dark variant. */
+:root{
+  --paper:#e7c5b9; --outside:#d6b4a8;
+  --ink:#5c443d; --ink-soft:#8a6c61; --line:#b39389;
+  --serif:"Cormorant Garamond",Cormorant,Garamond,"Times New Roman",serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--outside);color:var(--ink);font-family:var(--serif);font-weight:500;-webkit-font-smoothing:antialiased;overflow:hidden}
+button,input,output{font-family:inherit;color:inherit}
+.app{position:relative;height:100%;width:min(100%,480px);margin:0 auto;overflow:hidden;background:var(--paper);container-type:size;box-shadow:0 0 48px rgba(90,55,45,.2)}
+.cover{position:absolute;left:50%;top:50%;width:max(100cqw,56.25cqh);height:max(100cqh,177.78cqw);transform:translate(-50%,-50%)}
+.cover>img{display:block;width:100%;height:100%}
+.bg,.arch{position:absolute;inset:0;pointer-events:none}
+.arch{width:100%;height:100%;z-index:1}
+
+/* ---------- pages ---------- */
+.pages{position:absolute;inset:0;z-index:2;overflow-x:hidden;overflow-y:auto;scrollbar-width:none}
+.pages::-webkit-scrollbar,.page::-webkit-scrollbar{display:none}
+.page{position:relative;min-height:100cqh;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;
+  padding-top:15cqh;padding-bottom:22cqh;padding-left:max(16px,11cqw,env(safe-area-inset-left,0px));padding-right:max(16px,11cqw,env(safe-area-inset-right,0px));--gap:min(14px,1.7cqh)}
+.in{display:flex;flex-direction:column;align-items:center;gap:var(--gap);width:100%;margin:auto 0}
+/* One page at a time, changed like in the reference video: the text leaves upward while fading, a short
+   empty pause, then the next text sharpens in place line after line. The arch and the lace never move. */
+.js .pages{overflow:hidden}
+.js .page{position:absolute;inset:0;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;visibility:hidden}
+.js .page.on{visibility:visible}
+.js .page .in{filter:blur(10px)}
+.js .page.on .in{filter:none;transition:filter .9s ease}
+.js .page .in>*{opacity:0}
+.js .page.on .in>*{opacity:1;transition:opacity .75s ease calc(min(var(--i,0),5) * 110ms)}
+.js .page.on.out .in{opacity:0;filter:blur(4px);transform:translateY(-18cqh);transition:opacity .42s ease-in,filter .42s ease-in,transform .5s cubic-bezier(.55,0,.85,.35)}
+.js .page.on.out.back .in{transform:translateY(18cqh)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.label{font-size:min(11.5px,3cqw,1.45cqh);letter-spacing:.32em;padding-left:.32em;text-transform:uppercase;font-weight:600;color:var(--ink-soft)}
+.names{display:flex;flex-direction:column;align-items:center;margin:0;font-weight:700;font-size:min(68px,17cqw,8cqh);line-height:1;color:var(--ink)}
+.names .et{font-style:italic;font-weight:500;font-size:.5em;color:var(--ink-soft);margin:.14em 0 .04em}
+.couple{margin:0;font-weight:600;font-size:min(40px,9.4cqw,4.8cqh);white-space:nowrap;line-height:1.1}
+.couple .et{font-style:italic;font-weight:500;font-size:.62em;color:var(--ink-soft);padding:0 .16em}
+.txt{margin:0;font-size:min(19px,4.9cqw,2.35cqh);line-height:1.5;max-width:24ch}
+.small{margin:0;font-size:min(14.5px,3.7cqw,1.8cqh);line-height:1.45;color:var(--ink-soft);max-width:28ch}
+.title{margin:0;font-weight:600;font-size:min(34px,8.8cqw,4.1cqh);line-height:1.1}
+
+.rule{display:flex;align-items:center;gap:9px;color:var(--line)}
+.rule::before,.rule::after{content:"";width:min(70px,18cqw);height:1px;background:linear-gradient(90deg,transparent,var(--line) 65%)}
+.rule::after{transform:scaleX(-1)}
+.rule.wide::before,.rule.wide::after{width:min(96px,24cqw)}
+.star{display:block;width:9px;height:9px;fill:currentColor;flex:none}
+.pearl{display:block;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,#f7ede8 32%,#dcc4b9 78%,#c5a698 100%);box-shadow:0 1px 1.5px rgba(100,65,55,.35)}
+
+.families{width:min(290px,76cqw)}
+.families b{display:block;font-weight:600;font-size:min(21px,5.4cqw,2.6cqh);line-height:1.25}
+
+/* date */
+.cartouche{position:relative;width:min(205px,52cqw,29cqh);aspect-ratio:597/892;background:url(images/cartouche.webp) center/100% 100% no-repeat;filter:drop-shadow(0 5px 9px rgba(110,70,55,.2));container-type:inline-size}
+.cartouche>div{position:absolute;left:0;right:0;text-align:center}
+.cartouche .day{top:26%;display:flex;justify-content:center;font-size:36cqw;line-height:1;font-weight:500;font-variant-numeric:lining-nums;color:var(--ink)}
+.roll{display:block;height:1em;overflow:hidden}
+.roll>span{display:block;transition:transform 1.9s cubic-bezier(.2,.75,.15,1)}
+.roll b{display:block;height:1em;font-weight:inherit}
+.cartouche .mon{top:56.5%;font-size:7.4cqw;letter-spacing:.3em;padding-left:.3em;font-weight:600;text-transform:uppercase}
+.cartouche .yr{top:67%;font-size:6.4cqw;letter-spacing:.28em;padding-left:.28em;font-weight:600;color:var(--ink-soft);font-variant-numeric:lining-nums}
+.chips{display:flex;gap:min(12px,3cqw);justify-content:center}
+.chip{width:min(150px,37cqw,17.5cqh);aspect-ratio:703/276;background:url(images/etiquette.webp) center/100% 100% no-repeat;display:grid;place-items:center;filter:drop-shadow(0 3px 6px rgba(110,70,55,.16));container-type:inline-size}
+.chip .label{font-size:8.4cqw;color:var(--ink)}
+.chip .time{font-size:15cqw;font-weight:500;font-variant-numeric:lining-nums}
+
+/* labels made from the pearl plaque */
+.plaque{position:relative;z-index:1;width:min(178px,44cqw,21cqh);aspect-ratio:703/276;background:url(images/etiquette.webp) center/100% 100% no-repeat;display:grid;place-items:center;padding:0 12%;filter:drop-shadow(0 4px 7px rgba(110,70,55,.17));container-type:inline-size}
+.plaque h2{margin:0;font-weight:600;font-size:20cqw;line-height:1;color:var(--ink);white-space:nowrap}
+.plaque.two h2{font-size:15.5cqw}
+#endDate{font-size:min(15px,3.9cqw,1.85cqh)}
+
+/* place */
+#lieu{--gap:min(10px,1.1cqh)}
+.map{position:relative;display:block;width:min(235px,58cqw,25cqh);aspect-ratio:597/892}
+.map img{display:block;width:100%;height:100%;filter:drop-shadow(0 5px 9px rgba(110,70,55,.22))}
+.map svg{position:absolute;left:49.9%;top:53.9%;width:12%;transform:translate(-50%,-100%);filter:drop-shadow(0 2px 2px rgba(60,30,20,.35))}
+.plaque.venue{width:min(220px,56cqw,26cqh);margin-top:calc(min(235px,58cqw,25cqh) * -.22)}
+.plaque.venue h2{font-size:11.5cqw}
+.addr{font-size:min(13.5px,3.5cqw,1.65cqh);color:var(--ink-soft)}
+.osm{font-size:9px;color:var(--ink-soft);opacity:.75}
+.btn3d{display:inline-flex;align-items:center;gap:10px;padding:12px 26px 12px 20px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:600;font-size:min(17px,4.3cqw,2.05cqh);letter-spacing:.3em;text-transform:uppercase;
+  background:linear-gradient(180deg,#fdf5f1 0%,#f0ddd3 52%,#e3c8ba 100%);border:1px solid rgba(150,112,98,.55);
+  box-shadow:inset 0 1px 0 #fff,inset 0 -2px 4px rgba(120,80,65,.16),0 0 0 3px rgba(247,234,227,.9),0 0 0 4px rgba(160,122,108,.42),0 6px 12px rgba(110,72,58,.22)}
+.btn3d svg{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.6}
+
+/* countdown */
+.big{display:flex;align-items:center;gap:min(14px,3.5cqw);font-size:min(96px,24cqw,11cqh);line-height:1;font-weight:600;font-variant-numeric:lining-nums tabular-nums}
+.big .side{display:flex;align-items:center;gap:7px;color:var(--line)}
+.big .side i{display:block;width:min(30px,7cqw);height:1px;background:var(--line)}
+.hms{display:flex;align-items:flex-start;gap:min(10px,2.6cqw)}
+.hms>div{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:min(74px,19cqw)}
+.hms b{font-weight:500;font-size:min(34px,8.6cqw,4.1cqh);line-height:1;font-variant-numeric:oldstyle-nums tabular-nums}
+.hms .c{font-size:min(30px,7.6cqw,3.6cqh);line-height:1;color:var(--line)}
+.quote{margin:0;font-style:italic;font-weight:500;font-size:min(21px,5.5cqw,2.6cqh);line-height:1.5;max-width:21ch}
+
+/* programme & menu */
+.list{display:flex;flex-direction:column;align-items:center;gap:min(12px,1.5cqh)}
+.list .item{display:flex;flex-direction:column;align-items:center;gap:3px}
+.list .t{font-size:min(13px,3.4cqw,1.6cqh);letter-spacing:.22em;padding-left:.22em;font-weight:600;color:var(--ink-soft);text-transform:uppercase;font-variant-numeric:oldstyle-nums}
+.list .e{font-size:min(25px,6.5cqw,3.1cqh);line-height:1.1;font-weight:600}
+.list .d{font-size:min(14px,3.6cqw,1.7cqh);color:var(--ink-soft)}
+.list>.star{color:var(--line)}
+
+.next{position:absolute;left:50%;bottom:calc(7.5cqh + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:3;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font-size:min(15px,3.9cqw,1.85cqh);font-weight:500;padding:9px 20px 9px 22px;border-radius:999px;border:1px solid rgba(160,125,110,.45);background:linear-gradient(180deg,rgba(251,243,239,.95),rgba(240,221,211,.95));box-shadow:0 4px 10px rgba(110,72,58,.14),inset 0 1px 0 rgba(255,255,255,.85);cursor:pointer;transition:opacity .5s}
+.next svg{width:.8em;height:1em;fill:none;stroke:currentColor;stroke-width:1.5}
+.next:active{background:linear-gradient(180deg,#efdcd2,#e3c8ba)}
+.next.gone{opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
+.btn3d:focus-visible,.next:focus-visible,.map:focus-visible{outline:2px solid var(--ink-soft);outline-offset:3px}
+
+/* ---------- doors ---------- */
+#doors{position:absolute;inset:0;z-index:10;cursor:pointer;transition:opacity .7s ease .95s}
+#doors .cover{perspective:1700px}
+.door{position:absolute;top:0;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform 1.6s cubic-bezier(.62,.02,.28,1)}
+.door.l{left:0;width:49.7222%;transform-origin:0 50%;z-index:2}
+.door.r{left:49.7222%;width:50.2778%;transform-origin:100% 50%;z-index:1}
+.door .leaf{display:block;width:100%;height:100%}
+.medal{position:absolute;left:76.35%;top:46.042%;width:45.251%;height:auto;transition:transform .3s ease}
+#doors:hover .medal{transform:scale(1.025)}
+#doors.open{opacity:0;pointer-events:none}
+#doors.open .door.l{transform:rotateY(-96deg)}
+#doors.open .door.r{transform:rotateY(96deg)}
+.open-label{position:absolute;left:50%;bottom:calc(7cqh + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:3;white-space:nowrap;font-size:min(12px,3.1cqw);font-weight:700;letter-spacing:.34em;padding:9px 12px 9px 17px;text-transform:uppercase;color:var(--ink-soft);background:rgba(236,204,188,.9);border:1px solid rgba(160,120,105,.42);box-shadow:inset 0 0 0 3px rgba(248,233,225,.6),0 2px 6px rgba(110,70,55,.12);transition:opacity .4s}
+#doors.open .open-label{opacity:0}
+#doors:focus{outline:none}
+#doors:focus-visible .open-label{outline:2px solid var(--ink-soft);outline-offset:3px}
+
+@media (prefers-reduced-motion:reduce){
+  .door,.roll>span{transition:none}
+  #doors{transition:opacity .3s}
+  .js .page .in{filter:none}
+  .js .page.on .in>*{transition:opacity .3s}
+}
+</style>
+</head>
+<body>
+<noscript><style>#doors{display:none}</style></noscript>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="star" viewBox="0 0 12 12"><path d="M6 0 7.1 4.9 12 6 7.1 7.1 6 12 4.9 7.1 0 6 4.9 4.9Z"/></symbol>
+  <symbol id="down" viewBox="0 0 10 14"><path d="M5 1v11M1.5 8.5 5 12l3.5-3.5"/></symbol>
+</svg>
+
+<div class="app" id="app">
+  <div class="bg"><div class="cover"><img src="images/fond.jpg" alt=""></div></div>
+  <svg class="arch" id="arch" aria-hidden="true"></svg>
+
+  <main class="pages" id="pages">
+    <section class="page" id="accueil" aria-label="Accueil">
+      <div class="in">
+        <span class="rule wide"><i class="pearl"></i></span>
+        <h1 class="names"><span>Naouel</span><span class="et">et</span><span>Abdeladim</span></h1>
+        <span class="rule wide"><svg class="star"><use href="#star"/></svg></span>
+      </div>    </section>
+
+    <section class="page" aria-label="Invitation">
+      <div class="in">
+        <p class="couple">Naouel<span class="et">et</span>Abdeladim</p>
+        <span class="rule"><svg class="star"><use href="#star"/></svg></span>
+        <p class="txt">Pour être témoins de ce moment, nous souhaitons vous voir à nos côtés.</p>
+        <div class="families">
+          <div><b>Rehahla</b><span class="label">Famille</span></div>
+        </div>
+      </div>    </section>
+
+    <section class="page" id="date" aria-label="Date">
+      <div class="in">
+        <span class="label">Date</span>
+        <div class="cartouche" role="img" id="cartouche" aria-label="Jeudi 24 décembre 2026">
+          <div class="day" aria-hidden="true"><span class="roll"><span id="r1"></span></span><span class="roll"><span id="r2"></span></span></div>
+          <div class="mon" id="mon" aria-hidden="true">Décembre</div>
+          <div class="yr" id="yr" aria-hidden="true">2026</div>
+        </div>
+        <div class="chips">
+          <div class="chip"><span class="label" id="wday">Jeudi</span></div>
+          <div class="chip"><span class="time" id="hour">14h00</span></div>
+        </div>
+      </div>    </section>
+
+    <section class="page" id="lieu" aria-label="Le lieu">
+      <div class="in">
+        <h2 class="title">Le lieu</h2>
+        <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=36.7399588%2C7.1059610" target="_blank" rel="noopener" aria-label="Voir le lieu sur Google Maps">
+          <img src="images/carte.webp" alt="Plan des environs de l’hôtel El Wassim à Azzaba">
+          <svg viewBox="0 0 24 32" aria-hidden="true"><path d="M12 0C5.4 0 0 5.3 0 11.9 0 20.8 12 32 12 32s12-11.2 12-20.1C24 5.3 18.6 0 12 0z" fill="#cf4a3e"/><circle cx="12" cy="11.6" r="4.4" fill="#fbeee8"/></svg>
+        </a>
+        <div class="plaque venue"><h2>Salle des fêtes<br>Hôtel El Wassim</h2></div>
+        <span class="addr">Rue d’Algérie, Azzaba, Skikda, Algérie</span>
+        <a class="btn3d" href="https://www.google.com/maps/dir/?api=1&amp;destination=36.7399588%2C7.1059610" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Itinéraire</a>
+        <span class="osm">Carte © contributeurs OpenStreetMap</span>
+      </div>    </section>
+
+    <section class="page" aria-label="Compte à rebours">
+      <div class="in">
+        <span class="label">Avant le grand jour</span>
+        <span class="rule"><svg class="star"><use href="#star"/></svg></span>
+        <div class="big"><span class="side"><i></i><svg class="star"><use href="#star"/></svg></span><span id="cdD">0</span><span class="side"><svg class="star"><use href="#star"/></svg><i></i></span></div>
+        <span class="label">Jours</span>
+        <div class="hms">
+          <div><b id="cdH">00</b><span class="label">Heures</span></div><span class="c">:</span>
+          <div><b id="cdM">00</b><span class="label">Minutes</span></div><span class="c">:</span>
+          <div><b id="cdS">00</b><span class="label">Secondes</span></div>
+        </div>
+        <p class="quote">Deux âmes s’unissent dans un amour aussi profond que la mer.</p>
+      </div>    </section>
+
+    <section class="page" aria-label="Programme">
+      <div class="in">
+        <div class="plaque"><h2>Le programme</h2></div>
+        <div class="list">
+          <div class="item"><span class="t">14:00</span><span class="e">Cérémonie</span></div>
+          <svg class="star"><use href="#star"/></svg>
+          <div class="item"><span class="t">16:00</span><span class="e">Henna</span></div>
+          <svg class="star"><use href="#star"/></svg>
+          <div class="item"><span class="t">18:00</span><span class="e">Dîner &amp; soirée</span></div>
+        </div>
+      </div>    </section>
+
+    <section class="page" aria-label="Menu">
+      <div class="in">
+        <div class="plaque"><h2>Menu</h2></div>
+        <div class="list">
+          <div class="item"><span class="t">Entrée</span><span class="e">Cocktail de bienvenue</span><span class="d">Bouchées et boissons</span></div>
+          <svg class="star"><use href="#star"/></svg>
+          <div class="item"><span class="t">Café</span><span class="e">La pause café</span></div>
+          <svg class="star"><use href="#star"/></svg>
+          <div class="item"><span class="t">Dîner</span><span class="e">La signature de la soirée</span><span class="d">Des plats préparés par notre chef</span></div>
+          <svg class="star"><use href="#star"/></svg>
+          <div class="item"><span class="t">Dessert</span><span class="e">La pièce montée</span></div>
+          <svg class="star"><use href="#star"/></svg>
+          <div class="item"><span class="t">Thé</span><span class="e">Le thé pour finir la soirée</span></div>
+        </div>
+      </div>    </section>
+
+    <section class="page" aria-label="Merci">
+      <div class="in">
+        <p class="couple">Naouel<span class="et">et</span>Abdeladim</p>
+        <span class="rule"><svg class="star"><use href="#star"/></svg></span>
+        <span class="rule wide"><i class="pearl"></i></span>
+        <span class="label" id="endDate">24 décembre 2026</span>
+      </div>
+    </section>
+  </main>
+  <button class="next" id="next" type="button">Faire défiler <svg><use href="#down"/></svg></button>
+  <p class="sr" id="live" aria-live="polite"></p>
+
+  <div id="doors" role="button" tabindex="0" aria-label="Ouvrir l’invitation">
+    <div class="cover">
+      <div class="door l"><img class="leaf" src="images/porte-gauche.jpg" alt=""><img class="medal" src="images/medaillon.png" alt=""></div>
+      <div class="door r"><img class="leaf" src="images/porte-droite.jpg" alt=""></div>
+    </div>
+    <div class="open-label">Ouvrir l’invitation</div>
+  </div>
+</div>
+
+<script>
+// ---- À personnaliser ----
+const WEDDING = new Date('2026-12-24T14:00:00+01:00');   // date et heure de la cérémonie (heure d'Algérie)
+const TZ = 'Africa/Algiers';
+// -------------------------
+
+document.documentElement.classList.add('js');
+const $ = s => document.querySelector(s);
+const app = $('#app'), pages = $('#pages'), doors = $('#doors'), arch = $('#arch');
+const secs = [...pages.querySelectorAll('.page')];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---- engraved arch, redrawn to the screen's size ----
+   Shape measured on the reference video: a centre dome, two cusped lobes per side, notched bottom corners. */
+function archPath(w, h, d) {
+  const u = w - 2 * d, cx = w / 2;
+  const L = w * .065 + d, R = w * .935 - d, B = h * .935 - d, yT = h * .112 + d;
+  const a = u * .19, s = u * .06, yA = yT + s;                       // dome half-width and rise
+  const xB = R - u * .065, yB = yA + u * .135, yS = yB + u * .15;      // cusp between the lobes; side turns vertical at yS
+  const rd = (a * a + s * s) / (2 * s);
+  const c1 = Math.hypot(xB - cx - a, yB - yA), s1 = u * .045, r1 = (c1 * c1 / 4 + s1 * s1) / (2 * s1);
+  const r2 = ((R - xB) ** 2 + (yS - yB) ** 2) / (2 * (R - xB));       // lobe meets the side tangentially
+  const k = u * .07;
+  return `M${L} ${B - k}V${yS}A${r2} ${r2} 0 0 1 ${w - xB} ${yB}A${r1} ${r1} 0 0 1 ${cx - a} ${yA}` +
+    `A${rd} ${rd} 0 0 1 ${cx + a} ${yA}A${r1} ${r1} 0 0 1 ${xB} ${yB}A${r2} ${r2} 0 0 1 ${R} ${yS}` +
+    `V${B - k}A${k} ${k} 0 0 0 ${R - k} ${B}H${L + k}A${k} ${k} 0 0 0 ${L} ${B - k}Z`;
+}
+function drawArch() {
+  const w = app.clientWidth, h = app.clientHeight; if (!w || !h) return;
+  const sc = Math.max(w / 1080, h / 1920), ox = (w - 1080 * sc) / 2, oy = (h - 1920 * sc) / 2;
+  arch.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  // the lines fade out under the two lace corners of the background photo
+  arch.innerHTML = `<defs><radialGradient id="fade"><stop offset=".55" stop-color="#000"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+    <mask id="lace" maskUnits="userSpaceOnUse" x="0" y="0" width="${w}" height="${h}"><rect width="${w}" height="${h}" fill="#fff"/>
+    <ellipse cx="${ox}" cy="${oy}" rx="${440 * sc}" ry="${830 * sc}" fill="url(#fade)"/>
+    <ellipse cx="${ox + 1080 * sc}" cy="${oy + 1920 * sc}" rx="${410 * sc}" ry="${640 * sc}" fill="url(#fade)"/></mask></defs>
+    <g mask="url(#lace)" fill="none">
+      <path d="${archPath(w, h, 0)}" stroke="rgba(112,72,60,.55)" stroke-width="1.2"/>
+      <path d="${archPath(w, h, 1.35)}" stroke="rgba(255,249,246,.9)" stroke-width="1.35"/>
+    </g>`;
+}
+drawArch();
+if ('ResizeObserver' in window) new ResizeObserver(drawArch).observe(app); else addEventListener('resize', drawArch);
+
+/* ---- date (always shown in Paris time) ---- */
+const fmt = o => new Intl.DateTimeFormat('fr-FR', {timeZone: TZ, ...o}).format(WEDDING);
+const dd = fmt({day: '2-digit'}), mon = fmt({month: 'long'}), yyyy = fmt({year: 'numeric'}), wday = fmt({weekday: 'long'});
+const hour = fmt({hour: '2-digit', minute: '2-digit'}).replace(':', 'h');
+const dayNum = +dd;
+$('#mon').textContent = mon; $('#yr').textContent = yyyy; $('#wday').textContent = wday; $('#hour').textContent = hour;
+$('#cartouche').setAttribute('aria-label', `${wday} ${dayNum} ${mon} ${yyyy}, ${hour}`);
+$('#endDate').textContent = `${dayNum} ${mon} ${yyyy}`;
+for (const id of ['r1', 'r2']) $('#' + id).innerHTML = Array.from({length: 20}, (_, i) => `<b>${i % 10}</b>`).join('');
+let rolled = false;
+function rollDate() {
+  if (rolled) return; rolled = true;
+  setTimeout(() => { $('#r1').style.transform = `translateY(-${10 + +dd[0]}em)`; $('#r2').style.transform = `translateY(-${10 + +dd[1]}em)`; }, 250);
+}
+
+/* ---- doors, then one page at a time ----
+   Timing taken from the reference video: ~0.45 s for the text to leave, a short empty pause, ~1 s to come in.
+   Taps, swipes, wheel and keys are ignored meanwhile, so one gesture always moves exactly one page. */
+const next = $('#next'), live = $('#live');
+const EXIT = 470, PAUSE = 160, SETTLE = 650;
+let opened = false, cur = -1, busy = false;
+secs.forEach(s => [...s.querySelector('.in').children].forEach((c, i) => c.style.setProperty('--i', i)));
+function show(n) {
+  cur = n;
+  const s = secs[n];
+  s.scrollTop = 0; s.classList.add('on');
+  if (s.id === 'date') rollDate();
+  next.classList.toggle('gone', n === secs.length - 1);
+  live.textContent = s.getAttribute('aria-label');
+}
+function go(n) {
+  if (!opened || busy || cur < 0 || n < 0 || n >= secs.length || n === cur) return;
+  const old = secs[cur];
+  if (reduce) { old.classList.remove('on'); show(n); return; }
+  busy = true;
+  old.classList.toggle('back', n < cur);
+  old.classList.add('out');
+  setTimeout(() => {
+    old.classList.remove('on', 'out', 'back');
+    show(n);
+    setTimeout(() => { busy = false; }, SETTLE);
+  }, EXIT + PAUSE);
+}
+function openDoors() {
+  if (opened) return; opened = true;
+  doors.classList.add('open');
+  setTimeout(() => show(0), reduce ? 0 : 900);
+  setTimeout(() => { doors.hidden = true; }, reduce ? 350 : 1750);
+}
+doors.addEventListener('click', openDoors);
+doors.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDoors(); } });
+next.addEventListener('click', () => go(cur + 1));
+
+// A page taller than the screen (small phones) scrolls inside itself first; gestures change page only at its edge.
+const canScroll = (s, dir) => dir > 0 ? s.scrollTop + s.clientHeight < s.scrollHeight - 2 : s.scrollTop > 2;
+
+let wheelAcc = 0, wheelLast = 0, wheelLock = 0;
+app.addEventListener('wheel', e => {
+  if (cur < 0) return;
+  const now = performance.now(), dir = Math.sign(e.deltaY);
+  if (!dir || canScroll(secs[cur], dir)) return;
+  if (busy || now < wheelLock) { wheelLock = Math.max(wheelLock, now + 200); wheelAcc = 0; return; }  // swallow trackpad inertia
+  if (now - wheelLast > 300) wheelAcc = 0;
+  wheelLast = now; wheelAcc += e.deltaY;
+  if (Math.abs(wheelAcc) >= 40) { wheelAcc = 0; wheelLock = now + 900; go(cur + dir); }
+}, {passive: true});
+
+let touch = null;
+pages.addEventListener('touchstart', e => {
+  const s = secs[cur], p = e.touches[0];
+  touch = s && e.touches.length === 1 ? {x: p.clientX, y: p.clientY, down: canScroll(s, 1), up: canScroll(s, -1)} : null;
+}, {passive: true});
+pages.addEventListener('touchmove', e => {
+  if (touch && !touch.down && !touch.up && e.cancelable) e.preventDefault();  // the page fits: no rubber-band bounce
+}, {passive: false});
+pages.addEventListener('touchend', e => {
+  const t = touch; touch = null;
+  if (!t) return;
+  const p = e.changedTouches[0], dx = p.clientX - t.x, dy = p.clientY - t.y;
+  if (Math.abs(dy) < 45 || Math.abs(dy) < Math.abs(dx) * 1.3) return;
+  const dir = dy < 0 ? 1 : -1;
+  if (dir > 0 ? !t.down : !t.up) go(cur + dir);
+});
+
+document.addEventListener('keydown', e => {
+  if (cur < 0 || e.altKey || e.ctrlKey || e.metaKey) return;
+  const el = e.target;
+  let dir = 0;
+  if (e.key === 'ArrowDown' || e.key === 'PageDown') dir = 1;
+  else if (e.key === 'ArrowUp' || e.key === 'PageUp') dir = -1;
+  else if (e.key === ' ' && !el.closest?.('button, a, label, [role=button]')) dir = e.shiftKey ? -1 : 1;
+  if (!dir || el.closest?.('input, textarea, select, [contenteditable]')) return;
+  e.preventDefault();
+  const s = secs[cur];
+  if (canScroll(s, dir)) s.scrollBy({top: dir * s.clientHeight * .8, behavior: reduce ? 'auto' : 'smooth'});
+  else go(cur + dir);
+});
+
+/* ---- countdown ---- */
+const pad = n => String(n).padStart(2, '0');
+function split(ms) {
+  ms = Math.max(0, ms);
+  return {d: Math.floor(ms / 864e5), h: Math.floor(ms / 36e5) % 24, m: Math.floor(ms / 6e4) % 60, s: Math.floor(ms / 1e3) % 60};
+}
+console.assert(JSON.stringify(split(90061000)) === '{"d":1,"h":1,"m":1,"s":1}', 'split()');
+function tick() {
+  const ms = WEDDING - Date.now(), t = split(ms);
+  $('#cdD').textContent = t.d; $('#cdH').textContent = pad(t.h); $('#cdM').textContent = pad(t.m); $('#cdS').textContent = pad(t.s);
+}
+tick(); setInterval(tick, 1000);
+</script>
+</body>
+</html>
